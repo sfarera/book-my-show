@@ -1,5 +1,7 @@
-package models;
-import enums.SeatType;
+package com.design.book_my_show.models;
+import com.design.book_my_show.enums.SeatType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
 import lombok.*;
 
 @Getter
@@ -7,9 +9,11 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Entity
 public class Seat extends BaseModel {
 
     private Integer rowNo;
     private Integer columnNo;
+    @Enumerated
     private SeatType seatType;
 }

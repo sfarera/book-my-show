@@ -1,4 +1,4 @@
-package enums;
+package com.design.book_my_show.enums;
 
 
 public enum MovieFeature {
