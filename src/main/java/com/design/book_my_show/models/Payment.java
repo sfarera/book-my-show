@@ -18,6 +18,7 @@ public class Payment extends BaseModel {
 
     @Enumerated
     private PaymentMethodType providerType;
+
     @Enumerated
     private PaymentStatus status;
 }

@@ -11,26 +11,25 @@ import java.util.List;
 
 @Getter
 @Setter
+@Entity
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
-@Entity
+@Builder(toBuilder = true)
 public class Booking extends BaseModel {
 
     @ManyToOne
-    private User user;
+    private Customer customer;
     @ManyToOne
     private Show show;
-
     @ManyToMany
     private List<ShowSeat> seats = new ArrayList<>();
 
     private Double amount;
-    @CreatedDate
     private Date bookedAt;
 
     @Enumerated
     private BookingStatus status;
+
     @OneToMany
     private List<Payment> payments = new ArrayList<>();
 }

@@ -13,26 +13,26 @@ import org.springframework.web.bind.annotation.*;
 public class CustomerController {
 
     private CustomerService customerService;
+
     // Get a customer
 // GET  /customer/{id}
     @GetMapping("/{id}")
-    public Customer getCustomer(@PathVariable Long id){
-return customerService.getCustomer(id);
+    public Customer getCustomer(@PathVariable Long id) {
+        return customerService.getCustomer(id);
     }
-
 
 
     // create a customer
     // POST  / customer
     @PostMapping
-    public Customer createCustomer(@RequestBody CreateCustomerDTO request ){
+    public Customer createCustomer(@RequestBody CreateCustomerDTO request) {
         validate(request);
 
         return customerService.createCustomer(request);
     }
 
     private void validate(CreateCustomerDTO request) {
-        if (request.getEmail()==null){
+        if (request.getEmail() == null) {
             throw new InvalidCustomerException();
         }
     }

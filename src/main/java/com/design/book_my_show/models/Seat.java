@@ -1,4 +1,5 @@
 package com.design.book_my_show.models;
+
 import com.design.book_my_show.enums.SeatType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -22,4 +23,5 @@ public class Seat extends BaseModel {
     @ManyToOne
     @JoinColumn(name = "hall_id")
     private Hall hall;
+
 }

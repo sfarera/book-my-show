@@ -10,19 +10,19 @@ import lombok.experimental.SuperBuilder;
 
 @Entity
 @Getter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Builder
 public class Customer extends BaseModel {
-    // Customer -> full name , phone , city , email
-    // User ->
+
     private String fullName;
     private String city;
     private String phoneNumber;
     private String email;
+
     @OneToOne
     private User user;
 }
-
-
-//Task : Create and Get APIs for  Movie , Show , Seat
+// Customer -> fullName, phone, city, email
+// User
+// TASK Create and GET APIs for Movie, Show, Seat,

@@ -1,4 +1,5 @@
 package com.design.book_my_show.models;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
@@ -10,11 +11,11 @@ import java.util.List;
 
 @Getter
 @Setter
-@Entity // City => city
-// @Table(name = "cities") // helps to modify the name of the table
+@Entity
 public class City extends BaseModel {
 
     private String name;
-    @OneToMany
+
+    @OneToMany(mappedBy = "city")
     private List<Theatre> theatres = new ArrayList<>();
 }

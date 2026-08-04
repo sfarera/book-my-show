@@ -9,17 +9,17 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.util.Date;
 
 @Getter
-@MappedSuperclass  // This tells ORM Base model is the parent class of all of the entities
+@MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
-public abstract class BaseModel {  // common attributes for every model : to avoind dupplication, inconsistencies.
-    // tomorrow if you want to add another common attribute, you just have to add in BaseModel
+public abstract class BaseModel {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // This tells orm to use it as an ID  and generate it.
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @CreatedDate
     @Temporal(value = TemporalType.TIMESTAMP)
     private Date createdAt;
+
     @LastModifiedDate
     @Temporal(value = TemporalType.TIMESTAMP)
     private Date updatedAt;

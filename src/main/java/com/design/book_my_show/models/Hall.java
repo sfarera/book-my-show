@@ -1,5 +1,7 @@
 package com.design.book_my_show.models;
+
 import com.design.book_my_show.enums.MovieFeature;
+import enums.HallType;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -25,5 +27,8 @@ public class Hall extends BaseModel {
     @ElementCollection
     @Enumerated
     private List<MovieFeature> features = new ArrayList<>();
+
+    @Enumerated
+    private HallType halltype;
 
 }
