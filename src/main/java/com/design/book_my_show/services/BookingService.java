@@ -59,6 +59,7 @@ public class BookingService {
 //for amount we can use strategy pattern
         Double amount = pricingStrategy.calculatePrice(booking, showSeats);
         Booking withAmount = booking.toBuilder().amount(amount).build();
+        // save the booking
         return bookingRepository.save(withAmount);
     }
 
@@ -91,7 +92,7 @@ public class BookingService {
                 .toList();
         // save the seats
         showSeatService.saveAll(lockedSeats);
-        // save the booking
+
         return showSeats;
     }
 }

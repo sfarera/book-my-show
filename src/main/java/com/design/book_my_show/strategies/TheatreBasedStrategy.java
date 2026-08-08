@@ -1,6 +1,5 @@
 package com.design.book_my_show.strategies;
 
-import com.design.book_my_show.enums.SeatType;
 import com.design.book_my_show.models.Booking;
 import com.design.book_my_show.models.ShowSeat;
 import org.springframework.stereotype.Component;
